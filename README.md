@@ -1,0 +1,59 @@
+# Raven Creek Border
+
+Mod para servidor que joga so em Raven Creek (Build 42). Nao traz arquivos de mapa:
+usa o **Kardinal Raven Creek B42** (Workshop 3769577696) como item obrigatorio.
+
+## O que faz
+
+- **Cerca invisivel:** a pe, o jogador volta para a ultima posicao valida ao tentar
+  sair de Raven Creek; de carro, o veiculo freia antes de sair (de re para dentro
+  continua livre). Aviso: "Nao da pra sair de Raven Creek."
+- **Mapa:** revela toda a area de Raven Creek no mapa e no minimapa ao entrar.
+  Deixe o `MapAllKnown` do jogo desligado, senao o mapa base inteiro e revelado.
+- **Opcoes de sandbox** (pagina "Fronteira de Raven Creek"): fronteira ligada,
+  admins ignoram a fronteira (padrao: nao), revelar Raven Creek no mapa.
+
+Area (quadrados, ver `42/media/lua/shared/RavenCreekBorder_Shared.lua`):
+celulas x 16-27 / y 59-70 e a faixa norte x 24-25 / y 56-58. Todos os 1.518
+spawns do Kardinal ficam dentro.
+
+A checagem roda no cliente de cada jogador (OnPlayerUpdate). Com
+`DoLuaChecksum=true`, todos rodam o mesmo codigo do servidor.
+
+## Servidor
+
+    Map=Raven Creek B42
+    Mods=kardinal_ravencreek_B42;RavenCreekBorder;<outros mods>
+    WorkshopItems=3769577696;<id deste mod>;<outros itens>
+
+`<servidor>_spawnregions.lua`, so com Raven Creek:
+
+    function SpawnRegions()
+        return {
+            { name = "Raven Creek, KY", file = "media/maps/Raven Creek B42/spawnpoints.lua" },
+        }
+    end
+
+Sandbox: `AllowMiniMap = true`, `MapAllKnown = false`.
+
+O `map.info` do Kardinal tem `lots=Muldraugh, KY`, entao o mapa base continua
+carregado (como no servidor vanilla); os jogadores so nao saem de Raven Creek.
+Alguns quintais aparecem pretos (sem chao): isso vem do port do Kardinal, nao deste mod.
+
+## Teste local (servidor localhost)
+
+Precisa estar inscrito no Kardinal Raven Creek B42 na Steam.
+
+    ~/github/RavenCreekBorder/teste-local/servidor-teste.sh               # liga
+    ~/github/RavenCreekBorder/teste-local/servidor-teste.sh --novo-mundo  # mundo novo
+
+- Dados: `~/pz-teste-ravencreek` (fora do mod). Config base em `teste-local/modelo/`.
+- No jogo: Entrar no servidor, IP `127.0.0.1`, porta `16300`. Admin local: `admin`/`admin`
+  (para testar a cerca como admin, deixe "Admins ignoram a fronteira" desligado).
+- O `teste-local/` fica fora de `Contents/`, entao nao vai para a Workshop
+  (o uploader recusa `.sh`).
+
+## Workshop
+
+`workshop.txt` com `visibility=unlisted`. Creditos: mapa Raven Creek de DavidBlane,
+port B42 da equipe Kardinal.

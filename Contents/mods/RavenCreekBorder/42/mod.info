@@ -1,0 +1,9 @@
+name=Raven Creek Border
+id=RavenCreekBorder
+description=Keeps players inside Raven Creek (invisible border) and reveals only Raven Creek on the world map. Requires Kardinal Raven Creek B42. / Mantem os jogadores dentro de Raven Creek (cerca invisivel) e revela so Raven Creek no mapa.
+author=Swamp Loco
+poster=poster.png
+require=\kardinal_ravencreek_B42
+version=1.0.0
+modversion=1.0.0
+versionMin=42.0

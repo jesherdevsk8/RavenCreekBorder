@@ -1,0 +1,19 @@
+version=1
+title=Raven Creek Border
+description=[h1]Raven Creek Border[/h1]
+description=For servers that play only in Raven Creek. Keeps every player inside Raven Creek and reveals only Raven Creek on the world map.
+description=
+description=[h2]What it does[/h2]
+description=[list]
+description=[*][b]Invisible border:[/b] on foot you are stopped at the edge of Raven Creek; by car the vehicle brakes before leaving (reverse back in is free).
+description=[*][b]Map:[/b] the whole Raven Creek area starts revealed on the world map and minimap (keep the vanilla "Map All Known" off).
+description=[*][b]Sandbox options:[/b] border on/off, admins ignore the border, reveal map on/off.
+description=[/list]
+description=
+description=[h2]Server setup[/h2]
+description=Map=Raven Creek B42 and a spawnregions file with only Raven Creek. This mod contains no map files.
+description=
+description=[h2]Credits[/h2]
+description=Requires [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3769577696]Kardinal Raven Creek B42[/url]. Raven Creek map by DavidBlane, B42 port by the Kardinal team.
+tags=Build 42;Multiplayer;Misc
+visibility=unlisted
