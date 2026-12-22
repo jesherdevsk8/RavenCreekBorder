@@ -20,7 +20,9 @@ for a in "$@"; do
 done
 
 mkdir -p "$DADOS/mods" "$DADOS/Server"
-ln -sfn "$MOD" "$DADOS/mods/RavenCreekBorder"
+# copia (nao link): com link o servidor nao acha media/scripts do mod
+rm -rf "$DADOS/mods/RavenCreekBorder"
+cp -r "$MOD" "$DADOS/mods/RavenCreekBorder"
 # mapa: o mod original do Kardinal, baixado pela inscricao na Workshop
 KARD="${KARDINAL_DIR:-$HOME/.steam/debian-installation/steamapps/workshop/content/108600/3769577696/mods/kardinal_ravencreek_B42}"
 [ -d "$KARD" ] || { echo "Kardinal Raven Creek B42 nao encontrado em $KARD (inscreva-se na Workshop: 3769577696)"; exit 1; }
@@ -28,6 +30,8 @@ ln -sfn "$KARD" "$DADOS/mods/kardinal_ravencreek_B42"
 for f in "$AQUI"/modelo/*; do
   [ -e "$DADOS/Server/$(basename "$f")" ] || cp "$f" "$DADOS/Server/"
 done
+# spawns so dentro da Muralha (sempre a versao do repositorio)
+cp "$AQUI/../servidor/ravencreek_spawnpoints.lua" "$DADOS/Server/"
 
 [ -x "$G/jre64/bin/java" ] || { echo "Project Zomboid nao encontrado em $G (use PZ_DIR=...)"; exit 1; }
 echo "dados: $DADOS | mod: $MOD"

@@ -3,9 +3,18 @@ local RCB = require "RavenCreekBorder_Shared"
 
 local state = {} -- por jogador local: ultima posicao valida, posicao anterior do carro, aviso
 
-local function ignoresBorder()
+-- Vigia = quem tem poder de admin. isAdmin() so aceita o papel "admin" exato,
+-- entao confere tambem a capacidade (vale para papeis de admin com outro nome).
+local function isWatcher(player)
+    if not isClient() then return false end
+    if isAdmin() then return true end
+    local role = player.getRole and player:getRole()
+    return role ~= nil and role:hasCapability(Capability.ChangeAndReloadServerOptions)
+end
+
+local function ignoresBorder(player)
     if not RCB.opt("Enabled", true) then return true end
-    return RCB.opt("AdminBypass", false) and isClient() and isAdmin()
+    return RCB.opt("AdminBypass", true) and isWatcher(player)
 end
 
 local FOOT_LINES = { "IGUI_RCB_Border1", "IGUI_RCB_Border2", "IGUI_RCB_Border3" }
@@ -30,8 +39,8 @@ end
 local function revealMap(player)
     if not RCB.opt("RevealMap", true) then return end
     if not WorldMapVisited or not WorldMapVisited.getInstance() then return end
-    for i = 1, #RCB.AREAS do
-        local a = RCB.AREAS[i]
+    for i = 1, #RCB.REVEAL_AREAS do
+        local a = RCB.REVEAL_AREAS[i]
         WorldMapVisited.getInstance():setKnownInSquares(a.x1, a.y1, a.x2, a.y2)
         if isClient() then
             sendClientCommand(player, "map", "setKnownInSquares", { x1 = a.x1, y1 = a.y1, x2 = a.x2, y2 = a.y2 })
@@ -73,7 +82,7 @@ local function onPlayerUpdate(player)
         s.revealed = true
         revealMap(player)
     end
-    if ignoresBorder() then return end
+    if ignoresBorder(player) then return end
 
     local vehicle = player:getVehicle()
     if vehicle then return checkVehicle(player, vehicle, s) end

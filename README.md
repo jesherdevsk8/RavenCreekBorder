@@ -22,9 +22,13 @@ usa o **Kardinal Raven Creek B42** (Workshop 3769577696) como item obrigatorio.
 - **Opcoes de sandbox** (pagina "Fronteira de Raven Creek"): fronteira ligada,
   admins ignoram a fronteira (padrao: sim, so admins saem de Raven Creek), revelar Raven Creek no mapa, mostrar a lore ao entrar.
 
-Area (quadrados, ver `42/media/lua/shared/RavenCreekBorder_Shared.lua`):
-celulas x 16-27 / y 59-70 e a faixa norte x 24-25 / y 56-58. Todos os 1.518
-spawns do Kardinal ficam dentro.
+Area (quadrados, ver `42/media/lua/shared/RavenCreekBorder_Shared.lua`): a Muralha,
+x 4096-5993 / y 15104-16996, 2 quadrados para fora da cerca. Os portoes (leste
+~5990,15300; sul ~5422,16993; sudoeste ~5020,16993) ficam fechados para jogadores.
+Os Vigias (admins) nao tem limite: saem pelos portoes e andam no mapa base inteiro.
+O mapa revela todo o Raven Creek do Kardinal, inclusive o que fica fora da muralha.
+Dos 1.518 spawns do Kardinal, 154 ficam fora da muralha; `servidor/ravencreek_spawnpoints.lua`
+tem so os 1.364 de dentro.
 
 A checagem roda no cliente de cada jogador (OnPlayerUpdate). Com
 `DoLuaChecksum=true`, todos rodam o mesmo codigo do servidor.
@@ -35,11 +39,12 @@ A checagem roda no cliente de cada jogador (OnPlayerUpdate). Com
     Mods=kardinal_ravencreek_B42;RavenCreekBorder;<outros mods>
     WorkshopItems=3769577696;<id deste mod>;<outros itens>
 
-`<servidor>_spawnregions.lua`, so com Raven Creek:
+Copie `servidor/ravencreek_spawnpoints.lua` para a pasta `Server` do servidor
+(ao lado do `.ini`) e deixe `<servidor>_spawnregions.lua` so com ele:
 
     function SpawnRegions()
         return {
-            { name = "Raven Creek, KY", file = "media/maps/Raven Creek B42/spawnpoints.lua" },
+            { name = "Raven Creek, KY", serverfile = "ravencreek_spawnpoints.lua" },
         }
     end
 

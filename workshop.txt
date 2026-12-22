@@ -5,13 +5,14 @@ description=For servers that play only in Raven Creek. Keeps every player inside
 description=
 description=[h2]What it does[/h2]
 description=[list]
-description=[*][b]Invisible border:[/b] on foot you are stopped at the edge of Raven Creek; by car the vehicle brakes before leaving (reverse back in is free).
+description=[*][b]The Wall:[/b] the city gates are closed. On foot you are stopped at the town wall; by car the vehicle brakes before leaving (reverse back in is free). Admins (the Watchers) have no limit and can travel the whole vanilla map.
 description=[*][b]Map:[/b] the whole Raven Creek area starts revealed on the world map and minimap (keep the vanilla "Map All Known" off).
-description=[*][b]Sandbox options:[/b] border on/off, admins ignore the border (on by default: only admins can leave Raven Creek), reveal map on/off.
+description=[*][b]Lore:[/b] the Raven Creek Quarantine story opens on join (the character is protected while reading), and every new character gets a Quarantine Letter to read again.
+description=[*][b]Sandbox options:[/b] border on/off, admins ignore the border (on by default: only admins can leave Raven Creek), reveal map on/off, show lore on join.
 description=[/list]
 description=
 description=[h2]Server setup[/h2]
-description=Map=Raven Creek B42 and a spawnregions file with only Raven Creek. This mod contains no map files.
+description=Map=Raven Creek B42 and a spawnregions file with only Raven Creek spawns inside the wall. This mod contains no map files.
 description=
 description=[h2]Credits[/h2]
 description=Requires [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3769577696]Kardinal Raven Creek B42[/url]. Raven Creek map by DavidBlane, B42 port by the Kardinal team.

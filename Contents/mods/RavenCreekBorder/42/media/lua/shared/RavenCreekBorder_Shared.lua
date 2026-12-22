@@ -2,7 +2,16 @@
 local RCB = {}
 
 -- Retangulos em quadrados (inclusive). Celula = 256 quadrados.
+-- Muralha: jogadores ficam dentro deste retangulo (2 quadrados para fora da cerca).
+-- Cerca leste x 5989-5991 (portao ~5990,15300); cerca sul y 16992-16994
+-- (portoes ~5020,16993 e ~5422,16993); o rio fecha o oeste; o norte vai ate
+-- a borda das celulas de Raven Creek (y 15104). Os Vigias nao tem limite.
 RCB.AREAS = {
+    { x1 = 4096, y1 = 15104, x2 = 5993, y2 = 16996 },
+}
+
+-- Area revelada no mapa: todo o Raven Creek do Kardinal, inclusive fora da muralha.
+RCB.REVEAL_AREAS = {
     { x1 = 4096, y1 = 15104, x2 = 7167, y2 = 18175 }, -- celulas x 16-27, y 59-70
     { x1 = 6144, y1 = 14336, x2 = 6655, y2 = 15103 }, -- celulas x 24-25, y 56-58
 }
