@@ -23,6 +23,9 @@ mkdir -p "$DADOS/mods" "$DADOS/Server"
 # copia (nao link): com link o servidor nao acha media/scripts do mod
 rm -rf "$DADOS/mods/RavenCreekBorder"
 cp -r "$MOD" "$DADOS/mods/RavenCreekBorder"
+# Spawn Grace (protecao ao nascer), se estiver na pasta de mods ao lado
+SG="$(dirname "$(dirname "$(dirname "$MOD")")")/../SpawnGrace/Contents/mods/SpawnGrace"
+if [ -d "$SG" ]; then rm -rf "$DADOS/mods/SpawnGrace"; cp -r "$SG" "$DADOS/mods/SpawnGrace"; fi
 # mapa: o mod original do Kardinal, baixado pela inscricao na Workshop
 KARD="${KARDINAL_DIR:-$HOME/.steam/debian-installation/steamapps/workshop/content/108600/3769577696/mods/kardinal_ravencreek_B42}"
 [ -d "$KARD" ] || { echo "Kardinal Raven Creek B42 nao encontrado em $KARD (inscreva-se na Workshop: 3769577696)"; exit 1; }

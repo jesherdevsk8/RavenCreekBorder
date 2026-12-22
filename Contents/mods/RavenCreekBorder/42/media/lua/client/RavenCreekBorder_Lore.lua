@@ -1,5 +1,6 @@
 -- RavenCreekBorder - janela da lore (estilo do Guia de Sobrevivencia do F1).
--- Abre ao entrar (com o personagem invisivel ate fechar) e pela Carta da Quarentena.
+-- Abre ao entrar e pela Carta da Quarentena. A protecao contra zumbis enquanto le
+-- fica com o mod Spawn Grace (invisivel ate o jogador se mexer).
 require "ISUI/ISCollapsableWindowJoypad"
 local RCB = require "RavenCreekBorder_Shared"
 
@@ -65,38 +66,10 @@ function RCBLoreWindow:createChildren()
     self:addChild(self.closeButton)
 end
 
--- Protecao da entrada: se o jogador sair andando, a janela fecha e a protecao acaba.
-function RCBLoreWindow:update()
-    ISCollapsableWindowJoypad.update(self)
-    if not self.protecting or not self.player then return end
-    local dx = self.player:getX() - self.startX
-    local dy = self.player:getY() - self.startY
-    if dx * dx + dy * dy > RCB.LORE_PROTECT_MOVE * RCB.LORE_PROTECT_MOVE
-        or getTimestamp() - self.startedAt >= RCB.LORE_PROTECT_SECONDS then
-        self:close()
-    end
-end
-
-function RCBLoreWindow:startProtection()
-    if not self.player or self.player:isInvisible() then return end
-    self.protecting = true
-    self.startX, self.startY = self.player:getX(), self.player:getY()
-    self.startedAt = getTimestamp()
-    -- so o servidor liga/desliga: o cliente mexer na invisibilidade conta como trapaca no MP
-    sendCommand(self.player, "loreProtect", { on = true })
-end
-
-function RCBLoreWindow:stopProtection()
-    if not self.protecting then return end
-    self.protecting = false
-    sendCommand(self.player, "loreProtect", { on = false })
-end
-
 function RCBLoreWindow:close()
     if self.hideTickBox and self.hideTickBox:isSelected(1) and self.player then
         self.player:getModData()[HIDE_KEY] = true
     end
-    self:stopProtection()
     self:setVisible(false)
     self:removeFromUIManager()
     RCBLoreWindow.instance = nil
@@ -128,7 +101,6 @@ function RCBLoreWindow.open(player, atLogin)
     w:addToUIManager()
     w:bringToTop()
     RCBLoreWindow.instance = w
-    if atLogin then w:startProtection() end
 end
 
 -- Entrada: entrega a carta (uma vez por personagem) e abre a lore.
