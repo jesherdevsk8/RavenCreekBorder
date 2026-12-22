@@ -116,7 +116,7 @@ local function welcome(player, gotLetter)
     local md = player:getModData()
     if gotLetter then md[LETTER_KEY] = true end
     if RCB.opt("ShowLore", true) and not md[HIDE_KEY] then
-        RCBLoreWindow.open(player, isClient())
+        RCBLoreWindow.open(player, true)
     end
 end
 

@@ -30,6 +30,11 @@ O mapa revela todo o Raven Creek do Kardinal, inclusive o que fica fora da mural
 Dos 1.518 spawns do Kardinal, 154 ficam fora da muralha; `servidor/ravencreek_spawnpoints.lua`
 tem so os 1.364 de dentro.
 
+**Solo:** tambem funciona. Escolha o mapa Raven Creek B42 e o spawn de Raven Creek;
+no solo nao existe Vigia, entao o jogador fica dentro da muralha. Quem nascer num
+spawn do Kardinal fora da muralha e levado para dentro na hora. A carta e a lore
+funcionam igual.
+
 A checagem roda no cliente de cada jogador (OnPlayerUpdate). Com
 `DoLuaChecksum=true`, todos rodam o mesmo codigo do servidor.
 

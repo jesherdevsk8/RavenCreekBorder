@@ -1,7 +1,7 @@
 version=1
 title=Raven Creek Border
 description=[h1]Raven Creek Border[/h1]
-description=For servers that play only in Raven Creek. Keeps every player inside Raven Creek and reveals only Raven Creek on the world map.
+description=For servers and solo games that play only in Raven Creek. In single player there are no Watchers, so you stay inside the wall too. Keeps every player inside Raven Creek and reveals only Raven Creek on the world map.
 description=
 description=[h2]What it does[/h2]
 description=[list]
