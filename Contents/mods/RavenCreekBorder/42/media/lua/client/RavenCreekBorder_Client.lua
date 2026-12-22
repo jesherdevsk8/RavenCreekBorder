@@ -8,11 +8,14 @@ local function ignoresBorder()
     return RCB.opt("AdminBypass", false) and isClient() and isAdmin()
 end
 
-local function warn(player, s)
+local FOOT_LINES = { "IGUI_RCB_Border1", "IGUI_RCB_Border2", "IGUI_RCB_Border3" }
+
+local function warn(player, s, byCar)
     local now = getTimestamp()
     if s.warnAt and now - s.warnAt < RCB.WARN_SECONDS then return end
     s.warnAt = now
-    player:Say(getText("IGUI_RCB_Border"))
+    local key = byCar and "IGUI_RCB_BorderCar" or FOOT_LINES[ZombRand(#FOOT_LINES) + 1]
+    player:Say(getText(key))
 end
 
 local function moveTo(player, x, y)
@@ -54,7 +57,7 @@ local function checkVehicle(player, vehicle, s)
     local ax, ay = vx + dx / d * RCB.LOOKAHEAD, vy + dy / d * RCB.LOOKAHEAD
     if not RCB.inside(ax, ay) then
         vehicle:setSpeedKmHour(0)
-        warn(player, s)
+        warn(player, s, true)
     end
 end
 

@@ -5,5 +5,7 @@
     "Sandbox_RavenCreekBorder_AdminBypass": "Admins ignoram a fronteira",
     "Sandbox_RavenCreekBorder_AdminBypass_tooltip": "Admins podem andar e dirigir fora de Raven Creek.",
     "Sandbox_RavenCreekBorder_RevealMap": "Revelar Raven Creek no mapa",
-    "Sandbox_RavenCreekBorder_RevealMap_tooltip": "Toda a área de Raven Creek começa revelada no mapa e no minimapa. Deixe a opção do jogo 'Mapa todo conhecido' desligada."
+    "Sandbox_RavenCreekBorder_RevealMap_tooltip": "Toda a área de Raven Creek começa revelada no mapa e no minimapa. Deixe a opção do jogo 'Mapa todo conhecido' desligada.",
+    "Sandbox_RavenCreekBorder_ShowLore": "Mostrar a lore ao entrar",
+    "Sandbox_RavenCreekBorder_ShowLore_tooltip": "Abre a janela da Quarentena de Raven Creek quando o jogador entra. Cada jogador pode marcar 'Não mostrar de novo'."
 }

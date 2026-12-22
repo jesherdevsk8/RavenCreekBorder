@@ -7,11 +7,15 @@ usa o **Kardinal Raven Creek B42** (Workshop 3769577696) como item obrigatorio.
 
 - **Cerca invisivel:** a pe, o jogador volta para a ultima posicao valida ao tentar
   sair de Raven Creek; de carro, o veiculo freia antes de sair (de re para dentro
-  continua livre). Aviso: "Nao da pra sair de Raven Creek."
+  continua livre). Aviso com frase da lore (ex.: "A Muralha nao deixa passar.").
 - **Mapa:** revela toda a area de Raven Creek no mapa e no minimapa ao entrar.
   Deixe o `MapAllKnown` do jogo desligado, senao o mapa base inteiro e revelado.
+- **Lore (Quarentena de Raven Creek):** ao entrar, abre uma janela no estilo do
+  Guia de Sobrevivencia (F1) com a historia da Muralha e dos Vigias; cada jogador
+  pode marcar "Nao mostrar de novo" (fica salvo no personagem). Os avisos da borda
+  sao frases da lore, sorteadas. Textos em `Translate/*/IG_UI.json`.
 - **Opcoes de sandbox** (pagina "Fronteira de Raven Creek"): fronteira ligada,
-  admins ignoram a fronteira (padrao: sim, so admins saem de Raven Creek), revelar Raven Creek no mapa.
+  admins ignoram a fronteira (padrao: sim, so admins saem de Raven Creek), revelar Raven Creek no mapa, mostrar a lore ao entrar.
 
 Area (quadrados, ver `42/media/lua/shared/RavenCreekBorder_Shared.lua`):
 celulas x 16-27 / y 59-70 e a faixa norte x 24-25 / y 56-58. Todos os 1.518

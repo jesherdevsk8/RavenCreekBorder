@@ -14,3 +14,8 @@ option RavenCreekBorder.RevealMap = {
 	type = boolean, default = true,
 	page = RavenCreekBorder, translation = RavenCreekBorder_RevealMap,
 }
+
+option RavenCreekBorder.ShowLore = {
+	type = boolean, default = true,
+	page = RavenCreekBorder, translation = RavenCreekBorder_ShowLore,
+}

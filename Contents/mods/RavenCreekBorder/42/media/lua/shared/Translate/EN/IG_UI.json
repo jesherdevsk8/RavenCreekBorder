@@ -1,3 +1,9 @@
 {
-    "IGUI_RCB_Border": "I can't leave Raven Creek."
+    "IGUI_RCB_Border1": "The Wall won't let me through.",
+    "IGUI_RCB_Border2": "Someone is watching me from out there...",
+    "IGUI_RCB_Border3": "Only the Watchers cross this line.",
+    "IGUI_RCB_BorderCar": "The engine choked near the line.",
+    "IGUI_RCB_LoreTitle": "Raven Creek Quarantine",
+    "IGUI_RCB_LoreDontShow": "Don't show again",
+    "IGUI_RCB_LoreText": "<CENTRE> <IMAGECENTRE:media/textures/RCB_Muralha.png,160,160> <LINE> <SIZE:large> RAVEN CREEK QUARANTINE <LINE> <SIZE:small> <RGB:0.7,0.7,0.7> Kentucky, July 1993 <RGB:1,1,1> <LINE> <LINE> <LEFT> <SIZE:medium> When the Knox Infection spread across Kentucky, the Army could not seal the whole county. They picked a single town: Raven Creek, the port city in the far southwest, with the river on one side and the woods on the other. <LINE> <LINE> In three days they raised <RGB:0.9,0.3,0.3> the Wall <RGB:1,1,1> : posts, wire, floodlights and mines nobody has seen but everyone swears are there. Whoever gets close to the line feels someone watching. And turns back. <LINE> <LINE> The maps still show Muldraugh, West Point and Louisville. For those inside, those towns became legend. <LINE> <LINE> <RGB:0.95,0.8,0.4> The Watchers <RGB:1,1,1> <LINE> A small group still holds the keys to the gates. They are the only ones who come and go. When someone new arrives, a Watcher writes the name on the list. <LINE> <LINE> <CENTRE> <RGB:0.9,0.3,0.3> Whoever is born in Raven Creek never leaves Raven Creek. <LINE> Only the Watchers pass. <RGB:1,1,1>"
 }

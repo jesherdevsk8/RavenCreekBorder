@@ -5,5 +5,7 @@
     "Sandbox_RavenCreekBorder_AdminBypass": "Admins ignore the border",
     "Sandbox_RavenCreekBorder_AdminBypass_tooltip": "Admins can walk and drive outside Raven Creek.",
     "Sandbox_RavenCreekBorder_RevealMap": "Reveal Raven Creek on the map",
-    "Sandbox_RavenCreekBorder_RevealMap_tooltip": "The whole Raven Creek area starts revealed on the world map and minimap. Leave the vanilla 'Map All Known' option off."
+    "Sandbox_RavenCreekBorder_RevealMap_tooltip": "The whole Raven Creek area starts revealed on the world map and minimap. Leave the vanilla 'Map All Known' option off.",
+    "Sandbox_RavenCreekBorder_ShowLore": "Show the lore when joining",
+    "Sandbox_RavenCreekBorder_ShowLore_tooltip": "Opens the Raven Creek Quarantine window when a player joins. Each player can tick 'Don't show again'."
 }
