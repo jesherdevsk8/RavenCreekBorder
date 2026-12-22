@@ -1,7 +1,7 @@
 version=1
 title=Raven Creek Border
 description=[h1]Raven Creek Border[/h1]
-description=For servers and solo games that play only in Raven Creek. In single player there are no Watchers, so you stay inside Raven Creek too. Keeps every player inside Raven Creek and reveals only Raven Creek on the world map.
+description=For servers and solo games that play only in Raven Creek. Keeps every player inside the Raven Creek map, lets admins (the Watchers) go anywhere and reveals Raven Creek on the world map. In single player there are no Watchers, so you stay inside Raven Creek too.
 description=
 description=[h2]What it does[/h2]
 description=[list]
@@ -16,5 +16,11 @@ description=Map=Raven Creek B42 and a spawnregions file with only Raven Creek. T
 description=
 description=[h2]Credits[/h2]
 description=Requires [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3769577696]Kardinal Raven Creek B42[/url]. Raven Creek map by DavidBlane, B42 port by the Kardinal team.
+description=
+description=[h2]Raven Creek Border (PT-BR)[/h2]
+description=Para servidores e jogos solo que jogam so em Raven Creek. Os jogadores andam por todo o Raven Creek, mas nao saem do mapa; os admins (os Vigias) vao para qualquer lugar. Raven Creek comeca revelado no mapa, a lore da Quarentena abre ao entrar e todo personagem novo recebe a Carta da Quarentena. Use junto o Spawn Grace para ninguem morrer lendo. Precisa do Kardinal Raven Creek B42.
+description=
+description=Mod ID: RavenCreekBorder
+description=License: MIT (this mod's own files; the map belongs to its authors)
 tags=Build 42;Multiplayer;Misc
 visibility=unlisted
