@@ -1,0 +1,13 @@
+module Base
+{
+    /* Carta da Quarentena (RavenCreekBorder): botao direito > Ler a carta abre a lore */
+    item RCB_QuarantineLetter
+    {
+        DisplayCategory = Literature,
+        ItemType = base:normal,
+        Weight = 0.05,
+        Icon = Note1,
+        StaticModel = Note1,
+        WorldStaticModel = Note1,
+    }
+}

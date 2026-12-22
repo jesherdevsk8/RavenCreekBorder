@@ -33,6 +33,13 @@ function RCB.nearestInside(x, y)
     return bestX, bestY
 end
 
+RCB.MODULE = "RavenCreekBorder"
+-- Carta com a lore, entregue uma vez a cada personagem novo.
+RCB.LETTER = "Base.RCB_QuarantineLetter"
+-- Protecao ao ler a lore na entrada: tempo maximo invisivel e distancia que encerra.
+RCB.LORE_PROTECT_SECONDS = 300
+RCB.LORE_PROTECT_MOVE = 2
+
 function RCB.opt(name, default)
     local o = SandboxVars and SandboxVars.RavenCreekBorder
     if o and o[name] ~= nil then return o[name] end

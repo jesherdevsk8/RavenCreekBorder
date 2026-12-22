@@ -12,8 +12,13 @@ usa o **Kardinal Raven Creek B42** (Workshop 3769577696) como item obrigatorio.
   Deixe o `MapAllKnown` do jogo desligado, senao o mapa base inteiro e revelado.
 - **Lore (Quarentena de Raven Creek):** ao entrar, abre uma janela no estilo do
   Guia de Sobrevivencia (F1) com a historia da Muralha e dos Vigias; cada jogador
-  pode marcar "Nao mostrar de novo" (fica salvo no personagem). Os avisos da borda
+  pode marcar "Nao mostrar de novo" (fica salvo no personagem). Enquanto a janela
+  da entrada esta aberta, o servidor deixa o personagem invisivel; a protecao acaba
+  ao fechar, ao andar mais de 2 quadrados ou depois de 5 minutos. Os avisos da borda
   sao frases da lore, sorteadas. Textos em `Translate/*/IG_UI.json`.
+- **Carta da Quarentena:** cada personagem novo recebe uma carta (item
+  `Base.RCB_QuarantineLetter`, visual do bilhete do jogo); botao direito >
+  "Ler a carta" abre a lore quando quiser.
 - **Opcoes de sandbox** (pagina "Fronteira de Raven Creek"): fronteira ligada,
   admins ignoram a fronteira (padrao: sim, so admins saem de Raven Creek), revelar Raven Creek no mapa, mostrar a lore ao entrar.
 
