@@ -22,18 +22,15 @@ usa o **Kardinal Raven Creek B42** (Workshop 3769577696) como item obrigatorio.
 - **Opcoes de sandbox** (pagina "Fronteira de Raven Creek"): fronteira ligada,
   admins ignoram a fronteira (padrao: sim, so admins saem de Raven Creek), revelar Raven Creek no mapa, mostrar a lore ao entrar.
 
-Area (quadrados, ver `42/media/lua/shared/RavenCreekBorder_Shared.lua`): a Muralha,
-x 4096-5993 / y 15104-16996, 2 quadrados para fora da cerca. Os portoes (leste
-~5990,15300; sul ~5422,16993; sudoeste ~5020,16993) ficam fechados para jogadores.
-Os Vigias (admins) nao tem limite: saem pelos portoes e andam no mapa base inteiro.
-O mapa revela todo o Raven Creek do Kardinal, inclusive o que fica fora da muralha.
-Dos 1.518 spawns do Kardinal, 154 ficam fora da muralha; `servidor/ravencreek_spawnpoints.lua`
-tem so os 1.364 de dentro.
+Area (quadrados, ver `42/media/lua/shared/RavenCreekBorder_Shared.lua`): todo o Raven
+Creek do Kardinal, celulas x 16-27 / y 59-70 e a faixa norte x 24-25 / y 56-58. Os
+portoes da muralha ficam abertos: o jogador vai ate a cidade do sul e a mata, mas
+nao sai do mapa. Os Vigias (admins) nao tem limite e andam no mapa base inteiro.
+Todos os 1.518 spawns do Kardinal ficam dentro.
 
 **Solo:** tambem funciona. Escolha o mapa Raven Creek B42 e o spawn de Raven Creek;
-no solo nao existe Vigia, entao o jogador fica dentro da muralha. Quem nascer num
-spawn do Kardinal fora da muralha e levado para dentro na hora. A carta e a lore
-funcionam igual.
+no solo nao existe Vigia, entao o jogador fica dentro do mapa de Raven Creek. A carta
+e a lore funcionam igual.
 
 A checagem roda no cliente de cada jogador (OnPlayerUpdate). Com
 `DoLuaChecksum=true`, todos rodam o mesmo codigo do servidor.
@@ -44,12 +41,11 @@ A checagem roda no cliente de cada jogador (OnPlayerUpdate). Com
     Mods=kardinal_ravencreek_B42;RavenCreekBorder;SpawnGrace;<outros mods>
     WorkshopItems=3769577696;<id deste mod>;<outros itens>
 
-Copie `servidor/ravencreek_spawnpoints.lua` para a pasta `Server` do servidor
-(ao lado do `.ini`) e deixe `<servidor>_spawnregions.lua` so com ele:
+`<servidor>_spawnregions.lua`, so com Raven Creek:
 
     function SpawnRegions()
         return {
-            { name = "Raven Creek, KY", serverfile = "ravencreek_spawnpoints.lua" },
+            { name = "Raven Creek, KY", file = "media/maps/Raven Creek B42/spawnpoints.lua" },
         }
     end
 

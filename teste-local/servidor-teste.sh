@@ -33,8 +33,6 @@ ln -sfn "$KARD" "$DADOS/mods/kardinal_ravencreek_B42"
 for f in "$AQUI"/modelo/*; do
   [ -e "$DADOS/Server/$(basename "$f")" ] || cp "$f" "$DADOS/Server/"
 done
-# spawns so dentro da Muralha (sempre a versao do repositorio)
-cp "$AQUI/../servidor/ravencreek_spawnpoints.lua" "$DADOS/Server/"
 
 [ -x "$G/jre64/bin/java" ] || { echo "Project Zomboid nao encontrado em $G (use PZ_DIR=...)"; exit 1; }
 echo "dados: $DADOS | mod: $MOD"
