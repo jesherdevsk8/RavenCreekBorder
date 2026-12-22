@@ -12,10 +12,22 @@ end
 
 local Commands = {}
 
+-- Quem marcou "Nao mostrar de novo", por conta. Global ModData e salvo com o mundo.
+local HIDDEN = "RavenCreekBorder_LoreHidden"
+
+local function hiddenFor(player)
+    return ModData.getOrCreate(HIDDEN)[player:getUsername() or ""] == true
+end
+
 -- Primeiro contato depois de conectar: entrega a carta (se pedida) e confirma.
 function Commands.hello(player, args)
     if args and args.wantLetter then giveLetter(player) end
-    sendServerCommand(player, RCB.MODULE, "welcome", { letter = true })
+    sendServerCommand(player, RCB.MODULE, "welcome", { letter = true, hidden = hiddenFor(player) })
+end
+
+function Commands.hideLore(player)
+    local name = player:getUsername()
+    if name then ModData.getOrCreate(HIDDEN)[name] = true end
 end
 
 local function onClientCommand(module, command, player, args)

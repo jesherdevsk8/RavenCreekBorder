@@ -69,6 +69,8 @@ end
 function RCBLoreWindow:close()
     if self.hideTickBox and self.hideTickBox:isSelected(1) and self.player then
         self.player:getModData()[HIDE_KEY] = true
+        -- no MP o modData do personagem nao se mantem de forma confiavel: o servidor guarda
+        if isClient() then sendCommand(self.player, "hideLore") end
     end
     self:setVisible(false)
     self:removeFromUIManager()
@@ -111,10 +113,11 @@ local HELLO_EVERY = 3
 local pending = nil      -- jogador esperando a resposta do servidor
 local lastHello = 0
 
-local function welcome(player, gotLetter)
+local function welcome(player, gotLetter, hidden)
     pending = nil
     local md = player:getModData()
     if gotLetter then md[LETTER_KEY] = true end
+    if hidden then md[HIDE_KEY] = true end
     if RCB.opt("ShowLore", true) and not md[HIDE_KEY] then
         RCBLoreWindow.open(player, true)
     end
@@ -144,7 +147,7 @@ end
 
 local function onServerCommand(module, command, args)
     if module ~= RCB.MODULE or command ~= "welcome" or not pending then return end
-    welcome(pending, args and args.letter == true)
+    welcome(pending, args and args.letter == true, args and args.hidden == true)
 end
 
 -- Carta da Quarentena: botao direito > Ler a carta.
