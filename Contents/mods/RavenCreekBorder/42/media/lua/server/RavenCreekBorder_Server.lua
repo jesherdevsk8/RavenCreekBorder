@@ -36,8 +36,10 @@ function Commands.loreProtect(player, args)
     setProtected(player, args and args.on == true)
 end
 
-function Commands.giveLetter(player)
-    giveLetter(player)
+-- Primeiro contato depois de conectar: entrega a carta (se pedida) e confirma.
+function Commands.hello(player, args)
+    if args and args.wantLetter then giveLetter(player) end
+    sendServerCommand(player, RCB.MODULE, "welcome", { letter = true })
 end
 
 local function onClientCommand(module, command, player, args)

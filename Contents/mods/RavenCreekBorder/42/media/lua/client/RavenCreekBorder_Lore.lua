@@ -15,7 +15,8 @@ local BOTTOM = BTN_HEIGHT + SPACING * 2
 -- folga no fim do texto: a altura calculada pelo jogo fica curta com a imagem
 local TEXT_SLACK = 60
 local HIDE_KEY = "RCB_LoreHidden"
-local LETTER_KEY = "RCB_LetterGiven"
+-- chave nova: a versao anterior marcava a carta como entregue mesmo quando o pedido se perdia
+local LETTER_KEY = "RCB_LetterReceived"
 
 local function sendCommand(player, command, args)
     sendClientCommand(player, RCB.MODULE, command, args or {})
@@ -131,19 +132,47 @@ function RCBLoreWindow.open(player, atLogin)
 end
 
 -- Entrada: entrega a carta (uma vez por personagem) e abre a lore.
-local started = false
+-- No MP o servidor ignora comandos ate a conexao terminar (pode levar mais de um
+-- minuto depois de o personagem aparecer). Por isso o cliente manda "hello" a cada
+-- poucos segundos e so age quando o servidor responde "welcome".
+local HELLO_EVERY = 3
+local pending = nil      -- jogador esperando a resposta do servidor
+local lastHello = 0
+
+local function welcome(player, gotLetter)
+    pending = nil
+    local md = player:getModData()
+    if gotLetter then md[LETTER_KEY] = true end
+    if RCB.opt("ShowLore", true) and not md[HIDE_KEY] then
+        RCBLoreWindow.open(player, isClient())
+    end
+end
 
 local function onCreatePlayer(playerIndex, player)
-    if started or playerIndex ~= 0 or isServer() then return end
-    started = true
-    local md = player:getModData()
-    if not md[LETTER_KEY] then
-        md[LETTER_KEY] = true
-        sendCommand(player, "giveLetter")
+    if playerIndex ~= 0 or isServer() then return end
+    if not isClient() then
+        -- solo: sem servidor, entrega direto
+        local md = player:getModData()
+        if not md[LETTER_KEY] and not player:getInventory():containsTypeRecurse("RCB_QuarantineLetter") then
+            player:getInventory():AddItem(RCB.LETTER)
+        end
+        return welcome(player, true)
     end
-    if RCB.opt("ShowLore", true) and not md[HIDE_KEY] then
-        RCBLoreWindow.open(player, true)
-    end
+    pending = player
+    lastHello = 0
+end
+
+local function onTick()
+    if not pending then return end
+    local now = getTimestamp()
+    if now - lastHello < HELLO_EVERY then return end
+    lastHello = now
+    sendCommand(pending, "hello", { wantLetter = not pending:getModData()[LETTER_KEY] })
+end
+
+local function onServerCommand(module, command, args)
+    if module ~= RCB.MODULE or command ~= "welcome" or not pending then return end
+    welcome(pending, args and args.letter == true)
 end
 
 -- Carta da Quarentena: botao direito > Ler a carta.
@@ -159,4 +188,6 @@ local function onFillInventoryMenu(playerNum, context, items)
 end
 
 Events.OnCreatePlayer.Add(onCreatePlayer)
+Events.OnTick.Add(onTick)
+Events.OnServerCommand.Add(onServerCommand)
 Events.OnFillInventoryObjectContextMenu.Add(onFillInventoryMenu)
