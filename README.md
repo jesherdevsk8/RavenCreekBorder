@@ -11,7 +11,7 @@ usa o **Kardinal Raven Creek B42** (Workshop 3769577696) como item obrigatorio.
 - **Mapa:** revela toda a area de Raven Creek no mapa e no minimapa ao entrar.
   Deixe o `MapAllKnown` do jogo desligado, senao o mapa base inteiro e revelado.
 - **Opcoes de sandbox** (pagina "Fronteira de Raven Creek"): fronteira ligada,
-  admins ignoram a fronteira (padrao: nao), revelar Raven Creek no mapa.
+  admins ignoram a fronteira (padrao: sim, so admins saem de Raven Creek), revelar Raven Creek no mapa.
 
 Area (quadrados, ver `42/media/lua/shared/RavenCreekBorder_Shared.lua`):
 celulas x 16-27 / y 59-70 e a faixa norte x 24-25 / y 56-58. Todos os 1.518
@@ -49,7 +49,8 @@ Precisa estar inscrito no Kardinal Raven Creek B42 na Steam.
 
 - Dados: `~/pz-teste-ravencreek` (fora do mod). Config base em `teste-local/modelo/`.
 - No jogo: Entrar no servidor, IP `127.0.0.1`, porta `16300`. Admin local: `admin`/`admin`
-  (para testar a cerca como admin, deixe "Admins ignoram a fronteira" desligado).
+  (como admin voce passa pela cerca; para testar a cerca, entre com outro usuario
+  ou desligue "Admins ignoram a fronteira").
 - O `teste-local/` fica fora de `Contents/`, entao nao vai para a Workshop
   (o uploader recusa `.sh`).
 

@@ -6,7 +6,7 @@ option RavenCreekBorder.Enabled = {
 }
 
 option RavenCreekBorder.AdminBypass = {
-	type = boolean, default = false,
+	type = boolean, default = true,
 	page = RavenCreekBorder, translation = RavenCreekBorder_AdminBypass,
 }
 
