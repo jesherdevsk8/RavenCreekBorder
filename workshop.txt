@@ -1,4 +1,5 @@
 version=1
+id=3861387518
 title=Raven Creek Border
 description=[h1]Raven Creek Border[/h1]
 description=For servers and solo games that play only in Raven Creek. Keeps every player inside the Raven Creek map, lets admins (the Watchers) go anywhere and reveals Raven Creek on the world map. In single player there are no Watchers, so you stay inside Raven Creek too.
@@ -22,5 +23,5 @@ description=Para servidores e jogos solo que jogam so em Raven Creek. Os jogador
 description=
 description=Mod ID: RavenCreekBorder
 description=License: MIT (this mod's own files; the map belongs to its authors)
-tags=Build 42;Multiplayer;Misc
+tags=Build 42;Misc;Multiplayer
 visibility=unlisted
