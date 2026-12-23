@@ -7,7 +7,7 @@ Guide for AI coding agents working on this repository, whatever the tool or mode
 **Raven Creek Border** is a Project Zomboid **Build 42** mod in Lua for servers (and solo games) that play only in Raven Creek. It keeps players inside the Kardinal Raven Creek map, lets admins (the Watchers) go anywhere, reveals Raven Creek on the map, and shows the Raven Creek Quarantine lore (window on join + Quarantine Letter item).
 
 - Mod ID: `RavenCreekBorder`
-- Steam Workshop ID: not published yet
+- Steam Workshop ID: 3861387518
 - Requires `kardinal_ravencreek_B42` (Workshop 3769577696). **This mod has no map files.** Never copy, patch or redistribute the map: the maintainer dropped that path (no permission to redistribute, and the black yards come from the port itself).
 - This repository **is** the Workshop upload folder. The in-game uploader sends only `Contents/`, `preview.png` and `workshop.txt`. `teste-local/` stays out of `Contents/` (the uploader rejects `.sh`).
 
